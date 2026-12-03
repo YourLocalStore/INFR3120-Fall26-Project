@@ -1,39 +1,40 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <title><%= title %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
-    <link rel='stylesheet' href='/stylesheets/style.css' />
     <link rel='stylesheet' href='/bootstrap/dist/css/bootstrap.min.css' />
-    <link rel="stylesheet" href="/fontawesome-free-7.3.1-web/css/fontawesome.min.css">
+    <link rel="stylesheet" href="/fontawesome-free-7.3.1-web/css/all.css">
+    <link rel='stylesheet' href='/stylesheets/style.css' />
     <script src="/bootstrap/dist/js/bootstrap.min.js"></script>
   </head>
-  <%- include ../partials/main_nav.ejs %>
+
   <body>
+    <%- include ../partials/main_nav.ejs %>
 
-    <div class="container-fluid">
+    <main class="container">
         <div class="row">
-            <div class="col-12 text-center mt-3 p-5 bg-light rounded">
-                <h1><%= title %></h1>
-                <p class="fs-5">Post your event for everyone to see!</p>
-            </div>
-        </div>
+            <div class="col-12 col-md-10 col-lg-6 mx-auto">
+                <div class="py-5 mb-4 border-bottom">
+                    <h1 class="fw-bold mb-1"><%= title %></h1>
+                    <p class="text-secondary mb-0">Post your event for everyone to see.</p>
+                </div>
 
-        <div class="row">
-            <div class="col-12 mx-auto w-50">
                 <form class="eventForm" method="post">
 
                     <!-- Event Name Form Field -->
-                    <div class="form-group">
-                        <label for="nameField">Name of the Event</label>
-                        <input type="text" 
-                               class="form-control mt-2 mb-3" id="nameField"
+                    <div class="mb-4">
+                        <label for="nameField" class="form-label small fw-semibold">Name of the Event</label>
+                        <input type="text"
+                               class="form-control" id="nameField"
                                name="eName" required>
                     </div>
 
                     <!-- Event Type Form Field -->
-                    <div class="form-group">
-                        <label for="eventSelector">Type of Event</label>
-                        <select class="form-control custom-select mb-3" id="eventSelector" 
+                    <div class="mb-4">
+                        <label for="eventSelector" class="form-label small fw-semibold">Type of Event</label>
+                        <select class="form-select" id="eventSelector"
                                 name="eType" required>
 
                             <option value="Sports and Recreation">Sports and Recreation</option>
@@ -42,54 +43,50 @@
                             <option value="Social">Social</option>
                             <option value="Other">Other</option>
 
-                        </select> 
-                    </div>         
+                        </select>
+                    </div>
 
-                    <!-- 
+                    <!--
                         Nest another row. By design, the start and end date fields shouldn't be as long as other fields,
                         so keep two of them within the same row instead of stacking them.
-                    -->        
+                    -->
                     <div class="row">
-                        <div class="col-12 col-md-6">
+                        <div class="col-12 col-md-6 mb-4">
                             <!-- Event Start Date Form Field -->
-                            <div class="form-group">
-                                <label for="eventStartDateField">Start Date</label>
-                                <input type="date" 
-                                       class="form-control mt-2 mb-3" id="eventStartDateField"
-                                       name="eStartDate" 
-                                       required>
-                            </div>
-                        </div>
-                        
-                        <div class="col-12 col-md-6">
-                            <!-- Event End Date Form Field -->
-                            <div class="form-group">
-                                <label for="eventEndDateField">End Date</label>
-                                <input type="date" 
-                                       class="form-control mt-2 mb-3" id="eventEndDateField"
-                                       name="eEndDate" 
-                                       required>
-                            </div> 
+                            <label for="eventStartDateField" class="form-label small fw-semibold">Start Date</label>
+                            <input type="date"
+                                   class="form-control" id="eventStartDateField"
+                                   name="eStartDate"
+                                   required>
                         </div>
 
+                        <div class="col-12 col-md-6 mb-4">
+                            <!-- Event End Date Form Field -->
+                            <label for="eventEndDateField" class="form-label small fw-semibold">End Date</label>
+                            <input type="date"
+                                   class="form-control" id="eventEndDateField"
+                                   name="eEndDate"
+                                   required>
+                        </div>
                     </div>
-                    
+
                     <!-- Event Description Form Field -->
-                    <div class="form-group">
-                        <label for="eventDescriptionField">Description of the Event</label>
-                        <textarea type="text" 
-                                  class="form-control mt-2 mb-3" id="eventDescriptionField"
-                                  name="eDescription"></textarea>
-                    </div>  
-                    
-                    <button class="btn btn-dark mt-3" type="submit">Create</button>
-                    <a href="/events" class="btn btn-warning mt-3">Go Back!</a>
+                    <div class="mb-4">
+                        <label for="eventDescriptionField" class="form-label small fw-semibold">Description of the Event</label>
+                        <textarea class="form-control" id="eventDescriptionField"
+                                  name="eDescription" rows="4"></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary px-4" type="submit">Create</button>
+                        <a href="/events" class="btn btn-outline-secondary px-4">Cancel</a>
+                    </div>
 
                 </form>
             </div>
         </div>
-    </div>
+    </main>
 
+    <%- include ../partials/footer.ejs %>
   </body>
-  <%- include ../partials/footer.ejs %>
 </html>
