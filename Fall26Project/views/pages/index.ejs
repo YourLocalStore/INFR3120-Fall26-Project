@@ -2,86 +2,60 @@
 <html>
 
 <head>
-  <title>
-    <%= title %>
-  </title>
+  <title><%= title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
-  <link rel='stylesheet' href='/stylesheets/style.css' />
   <link rel='stylesheet' href='/bootstrap/dist/css/bootstrap.min.css' />
   <link rel="stylesheet" href="/fontawesome-free-7.3.1-web/css/all.css">
+  <link rel='stylesheet' href='/stylesheets/style.css' />
   <script src="/bootstrap/dist/js/bootstrap.min.js"></script>
 </head>
-<%- include ../partials/main_nav.ejs %>
 
-  <body>
+<body>
+  <%- include ../partials/main_nav.ejs %>
 
-    <div class="container-fluid">
-      <div class="row">
-        <div class="col-12 text-center mt-3 mb-4 p-5 bg-light rounded">
-          <h1>
-            <%= title %>
-          </h1>
-          <p class="fs-5">Find out what's happening around campus, or post your own event for everyone to see!</p>
+  <main class="container">
+    <div class="text-center bg-primary-subtle rounded-4 py-5 px-3 my-4">
+      <h1 class="display-5 fw-bold"><%= title %></h1>
+      <p class="fs-5 text-secondary col-md-8 mx-auto mt-3">Find out what's happening around campus, or post your own event for everyone to see.</p>
 
-          <a href="/events" class="btn btn-dark mt-2">View Events</a>
-          <a href="/events/addevent" class="btn btn-warning mt-2">Create an Event</a>
-        </div>
+      <div class="mt-4">
+        <a href="/events" class="btn btn-primary px-4 me-2">View Events</a>
+        <a href="/events/addevent" class="btn btn-outline-primary px-4">Create an Event</a>
       </div>
-
-      <div class="row text-center">
-
-        <div class="col-12 col-md-4 mb-3">
-          <div class="card h-100">
-            <a href="/events" class="text-decoration-none text-black">
-              <div class="card-body">
-                <i class="fa-solid fa-calendar-days fa-2x mb-3"></i>
-                <h4 class="card-title">Browse Events</h4>
-                <p class="card-text">See a list of all the events that are coming up on campus.</p>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-4 mb-3">
-          <div class="card h-100">
-            <a href="/events/addevent" class="text-decoration-none text-black">
-              <div class="card-body">
-                <i class="fa-solid fa-plus fa-2x mb-3"></i>
-                <h4 class="card-title">Create Events</h4>
-                <p class="card-text">Hosting something? Add it to the list so other students can find it.</p>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-4 mb-3">
-          <div class="card h-100">
-            <a href="/events" class="text-decoration-none text-black">
-              <div class="card-body">
-                <i class="fa-solid fa-pen-to-square fa-2x mb-3"></i>
-                <h4 class="card-title">Edit or Remove</h4>
-                <p class="card-text">Made a mistake or the event got cancelled? You can update or delete it anytime.</p>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="row mt-4">
-        <div class="col-12 col-md-8 mx-auto">
-          <h3 class="text-center">Types of Events</h3>
-          <ul class="list-group mt-3">
-            <li class="list-group-item">Sports and Recreation</li>
-            <li class="list-group-item">Business and Careers</li>
-            <li class="list-group-item">Conference</li>
-            <li class="list-group-item">Social</li>
-            <li class="list-group-item">Other</li>
-          </ul>
-        </div>
-      </div>
-
     </div>
 
-  </body>
+    <div class="row g-4 py-4 border-top">
+
+      <div class="col-12 col-md-4">
+        <i class="fa-regular fa-calendar text-primary mb-3 fs-4"></i>
+        <h5 class="fw-semibold">Browse Events</h5>
+        <p class="text-secondary">See a list of all the events that are coming up on campus.</p>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <i class="fa-regular fa-square-plus text-success mb-3 fs-4"></i>
+        <h5 class="fw-semibold">Create Events</h5>
+        <p class="text-secondary">Hosting something? Add it to the list so other students can find it.</p>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <i class="fa-regular fa-pen-to-square text-warning mb-3 fs-4"></i>
+        <h5 class="fw-semibold">Edit or Remove</h5>
+        <p class="text-secondary">Made a mistake or the event got cancelled? You can update or delete it anytime.</p>
+      </div>
+    </div>
+
+    <div class="py-4 border-top text-center">
+      <h6 class="text-uppercase text-secondary small fw-semibold mb-3">Types of Events</h6>
+      <span class="badge rounded-pill bg-success-subtle text-success-emphasis fw-normal px-3 py-2 m-1">Sports and Recreation</span>
+      <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis fw-normal px-3 py-2 m-1">Business and Careers</span>
+      <span class="badge rounded-pill bg-info-subtle text-info-emphasis fw-normal px-3 py-2 m-1">Conference</span>
+      <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis fw-normal px-3 py-2 m-1">Social</span>
+      <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis fw-normal px-3 py-2 m-1">Other</span>
+    </div>
+  </main>
+
   <%- include ../partials/footer.ejs %>
+</body>
 </html>
