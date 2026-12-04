@@ -1,0 +1,78 @@
+<main class="container">
+  <div class="row">
+    <div class="col-12 col-md-10 col-lg-6 mx-auto">
+      <div class="py-5 mb-4 border-bottom">
+        <h1 class="fw-bold mb-1">Edit an Event</h1>
+        <p class="text-secondary mb-0">Make changes to your event.</p>
+      </div>
+
+      @if (eventToEdit(); as event) {
+        <form class="eventForm" (ngSubmit)="updateEvent(event)">
+
+          <!-- Event Name Form Field -->
+          <div class="mb-4">
+            <label for="nameField" class="form-label small fw-semibold">Name of the Event</label>
+            <input type="text"
+                    class="form-control" id="nameField"
+                    name="eName" [(ngModel)]="event.eventName"
+                    required>
+          </div>
+
+          <!-- Event Type Form Field -->
+          <div class="mb-4">
+            <label for="eventSelector" class="form-label small fw-semibold">Type of Event</label>
+            <select class="form-select" id="eventSelector"
+                    name="eType" [(ngModel)]="event.eventType" required>
+
+              <option value="Sports and Recreation">Sports and Recreation</option>
+              <option value="Business and Careers">Business and Careers</option>
+              <option value="Conference">Conference</option>
+              <option value="Social">Social</option>
+              <option value="Other">Other</option>
+
+            </select>
+          </div>
+
+          <!--
+            Nest another row. By design, the start and end date fields shouldn't be as long as other fields,
+            so keep two of them within the same row instead of stacking them.
+          -->
+          <div class="row">
+            <div class="col-12 col-md-6 mb-4">
+              <!-- Event Start Date Form Field -->
+              <label for="eventStartDateField" class="form-label small fw-semibold">Start Date</label>
+              <input type="date"
+                      class="form-control" id="eventStartDateField"
+                      name="eStartDate"
+                      [(ngModel)]="event.eventStart"
+                      required>
+            </div>
+
+            <div class="col-12 col-md-6 mb-4">
+              <!-- Event End Date Form Field -->
+              <label for="eventEndDateField" class="form-label small fw-semibold">End Date</label>
+              <input type="date"
+                      class="form-control" id="eventEndDateField"
+                      name="eEndDate"
+                      [(ngModel)]="event.eventEnd"
+                      required>
+            </div>
+          </div>
+
+          <!-- Event Description Form Field -->
+          <div class="mb-4">
+            <label for="eventDescriptionField" class="form-label small fw-semibold">Description of the Event</label>
+            <textarea class="form-control" id="eventDescriptionField"
+                      name="eDescription" [(ngModel)]="event.eventDescription" rows="4"></textarea>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary px-4" type="submit">Save Changes</button>
+            <a routerLink="/events" class="btn btn-outline-secondary px-4">Cancel</a>
+          </div>
+
+        </form>
+      }
+    </div>
+  </div>
+</main>
