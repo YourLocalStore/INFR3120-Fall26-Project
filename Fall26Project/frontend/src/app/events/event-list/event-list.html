@@ -1,0 +1,50 @@
+<main class="container">
+  <div class="d-flex justify-content-between align-items-end py-5 mb-4 border-bottom">
+    <div>
+      <h1 class="fw-bold mb-1">Event List</h1>
+      <p class="text-secondary mb-0">View all of the events happening on campus currently.</p>
+    </div>
+    <a routerLink="/events/addevent" class="btn btn-primary px-3">New Event</a>
+  </div>
+
+  <!-- Check if we have any event listings from the DB -->
+  @if (eventListings().length > 0) {
+    <div class="row g-4">
+      <!-- Looping here to create a card for each new listing from the database. -->
+      @for (event of eventListings(); track event._id) {
+        <div class="col-12 col-md-6 col-xl-4">
+          <div class="card event-card h-100 rounded-3 border-top-{{ getColour(event.eventType) }}">
+            <div class="card-body p-4">
+              <span class="badge rounded-pill bg-{{ getColour(event.eventType) }}-subtle text-{{ getColour(event.eventType) }}-emphasis fw-normal mb-3">{{ event.eventType }}</span>
+              <h5 class="card-title fw-semibold">{{ event.eventName }}</h5>
+              <p class="text-secondary small mb-3">
+                <i class="fa-regular fa-calendar me-1"></i>
+                {{ event.eventStart }} &ndash; {{ event.eventEnd }}
+              </p>
+              <p class="card-text">{{ event.eventDescription }}</p>
+            </div>
+
+            <div class="card-footer bg-transparent px-4 py-3">
+              <a class="btn btn-sm btn-outline-primary me-1"
+                 routerLink="/events/edit/{{ event._id }}"> <!-- Need to obtain the uniquely generated '_id' value from the database entry -->
+                 Edit
+              </a>
+
+              <button class="btn btn-sm btn-link text-danger text-decoration-none"
+                      (click)="deleteEvent(event._id!)">
+                      Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <!-- Otherwise, just display a default message for no events being hosted -->
+    <div class="text-center text-secondary py-5">
+      <i class="fa-regular fa-calendar-xmark fs-2 mb-3 text-primary"></i>
+      <p class="mb-1">No events are currently available.</p>
+      <p class="mb-0">Maybe try again later, or create one!</p>
+    </div>
+  }
+</main>
