@@ -8,34 +8,36 @@ let event = require("../models/event")
 router.get('/events', async(req, res, next) => {
     try{
         const eventListings = await event.find(); // Await, we are waiting for the Database to query events
-        res.render("Events/event_list", {         // Then, render the event_list.ejs file 
-            title: "Event List",                  // A title must be defined in EJS
-            eventListings: eventListings          // Must also pass our required data into the view template, i.e., eventListings 
-        })
+        res.json(eventListings) // Send the eventListings as a JSON response to the client
+        // res.render("Events/event_list", {         // Then, render the event_list.ejs file 
+        //     title: "Event List",                  // A title must be defined in EJS
+        //     eventListings: eventListings          // Must also pass our required data into the view template, i.e., eventListings 
+        // })
     } catch(err){
         console.log(err)
-        res.render("Events/event_list"), {
-            title: "Error!",
-            error: err
-        }
+        res.status(500).json({ error: err });
+        // res.render("Events/event_list"), {
+        //     title: "Error!",
+        //     error: err
+        // }
     }
 });
 
 // Create
-router.get("/events/addevent", async(req, res, next) => {
-    try{
-        res.render("Events/add", {
-            title: "Add an Event"
-        })
+// router.get("/events/addevent", async(req, res, next) => {
+//     try{
+//         res.render("Events/add", {
+//             title: "Add an Event"
+//         })
 
-    } catch(err) {
-        console.log(err)
-        res.render("Events/addevent", {
-            title: "Error!",
-            error: err
-        })
-    }
-})
+//     } catch(err) {
+//         console.log(err)
+//         res.render("Events/addevent", {
+//             title: "Error!",
+//             error: err
+//         })
+//     }
+// })
 
 router.post("/events/addevent", async(req, res, next) => {
     try{
@@ -51,7 +53,8 @@ router.post("/events/addevent", async(req, res, next) => {
             "eventDescription": req.body.eDescription     
         })
         await event.create(newEvent) // Dependent on the newEvent, await for its completion
-        res.redirect("/events")      // Send user back to the events page after adding
+        // res.redirect("/events")      // Send user back to the events page after adding
+        res.status(201).json({ message: "Event created successfully" }); // http created 201
 
     } catch(err) {
         console.log(err)
@@ -95,7 +98,8 @@ router.post("/events/edit/:id", async(req, res, next) => {
         };
 
         await event.findByIdAndUpdate(eventID, updatedEvent);
-        res.redirect("/events");
+        // res.redirect("/events");
+        res.status(200).json({ message: "Event updated successfully" }); // http ok 200
 
     } catch(err) {
         console.log(err);
@@ -108,7 +112,8 @@ router.get("/events/delete/:id", async(req, res, next) => {
     try{
         let eventID = req.params.id
         await event.deleteOne({_id:eventID})
-        res.redirect("/events")
+        // res.redirect("/events")
+        res.status(200).json({ message: "Event deleted successfully" }); // http ok 200
 
     } catch(err) {
         console.log(err)
