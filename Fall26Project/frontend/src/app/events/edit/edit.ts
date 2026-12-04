@@ -20,8 +20,8 @@ export class Edit implements OnInit {
   ngOnInit() {
     // equivalent to req.params.id in express
     this.eventID = this.route.snapshot.params['id'];
-    this.eventService.getEvent(this.eventID).subscribe((data) => {
-      this.eventToEdit.set(data);
+    this.eventService.getEvents().subscribe((data) => {
+      this.eventToEdit.set(data.find((event) => event._id == this.eventID) || null);
     });
   }
 
