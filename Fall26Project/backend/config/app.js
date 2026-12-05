@@ -1,5 +1,3 @@
-
-
 let createError = require('http-errors');
 let express = require('express');
 let path = require('path');
@@ -26,10 +24,6 @@ app.use(cors({
   origin: 'https://infr3120-campus-events.onrender.com', 
   credentials: true
 }));
-
-require('dotenv').config({
-  path: path.join(__dirname, '../../.env')
-})
 
 const mongoose = require("mongoose")
 let managementDB = require("./db")
