@@ -8,7 +8,7 @@ import { UserLogin } from '../models/user';
 })
 export class AuthService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000';
+  private apiUrl = 'https://infr3120-campus-events.onrender.com';
 
   register(user: User) {
     return this.http.post(this.apiUrl + '/users/register', {

@@ -11,9 +11,7 @@ let eventsRouter = require('../routes/events');
 
 let app = express();
 app.use(cors({
-  origin: 'http://localhost:4200', 
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
-  allowedHeaders: ['Content-Type', 'Authorization']
+  origin: 'https://infr3120-campus-events.onrender.com', 
 }));
 
 require('dotenv').config({

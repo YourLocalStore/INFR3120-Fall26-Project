@@ -36,21 +36,21 @@ router.get('/events', async(req, res, next) => {
     }
 });
 
-// Create
-// router.get("/events/addevent", async(req, res, next) => {
-//     try{
-//         res.render("Events/add", {
-//             title: "Add an Event"
-//         })
+Create
+router.get("/events/addevent", async(req, res, next) => {
+    try{
+        res.render("Events/add", {
+            title: "Add an Event"
+        })
 
-//     } catch(err) {
-//         console.log(err)
-//         res.render("Events/addevent", {
-//             title: "Error!",
-//             error: err
-//         })
-//     }
-// })
+    } catch(err) {
+        console.log(err)
+        res.render("Events/addevent", {
+            title: "Error!",
+            error: err
+        })
+    }
+})
 
 router.post("/events/addevent", async(req, res, next) => {
     try{
