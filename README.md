@@ -34,14 +34,10 @@ Frontend: https://infr3120-campus-frontend.onrender.com/
 
 ## Testing
 
-We tested the deployed Angular website to make sure it was communicating with the backend and MongoDB database. We checked that events appeared in the event list and tested adding, editing, and deleting events. All these functions worked after deployment.
+We tested the website after deploying the Angular frontend and Express backend on Render. We checked that users could register, log in, log out, and create events. We also tested editing and deleting events to make sure users could only make changes to their own events.
 
-During Part 1, we also fixed an error with editing events because the code was trying to change the MongoDB `_id` field.
+During testing, we had a few problems with registration, login sessions, and page routing. We fixed the missing authentication packages, updated the registration code, changed the session settings, and added a rewrite rule on Render to fix the 404 error. We tested everything again after making these changes, and the website worked properly.
 
 ## Group Contributions
 
-Joshua worked on the backend, database, and event functions and is working on the login and authentication features for Part 2.
-
-Devin worked on the homepage and styling and converted the frontend to Angular for Part 2.
-
-Zohaib worked on the Render deployment for Part 1 and Part 2, including deploying the updated backend and Angular frontend, updating the frontend API connection, testing the event functions, fixing the Part 1 edit error, and updating the README.
+Joshua worked on the backend, database, event functions, and authentication system. Devin worked on the frontend, styling, and converting the website to Angular. Zohaib worked on deploying the backend and frontend on Render, connecting the frontend to the backend, fixing deployment and authentication issues, testing the website, and updating the README.
