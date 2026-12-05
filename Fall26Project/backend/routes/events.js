@@ -37,20 +37,20 @@ router.get('/events', async(req, res, next) => {
 });
 
 // Create
-router.get("/events/addevent", async(req, res, next) => {
-    try{
-        res.render("Events/add", {
-            title: "Add an Event"
-        })
+// router.get("/events/addevent", async(req, res, next) => {
+//     try{
+//         res.render("Events/add", {
+//             title: "Add an Event"
+//         })
 
-    } catch(err) {
-        console.log(err)
-        res.render("Events/addevent", {
-            title: "Error!",
-            error: err
-        })
-    }
-})
+//     } catch(err) {
+//         console.log(err)
+//         res.render("Events/addevent", {
+//             title: "Error!",
+//             error: err
+//         })
+//     }
+// })
 
 router.post("/events/addevent", async(req, res, next) => {
     try{
@@ -158,7 +158,8 @@ router.get("/events/delete/:id", async(req, res, next) => {
     try{
         let eventID = req.params.id
         await event.deleteOne({_id:eventID})
-        res.redirect("/events")
+        // res.redirect("/events")
+        res.status(200).json({ message: "Event deleted successfully" }); // http ok 200
 
     } catch(err) {
         console.log(err)

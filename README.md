@@ -2,30 +2,46 @@
 
 ## Campus Event System
 
-For our project, we made a website where students can find out about events happening on campus. Students can also add their own events and edit or delete them if they need to make changes. All the events are saved in a MongoDB database.
+For our project, we made a website where students can find out about events happening on campus. Students can add their own events and edit or delete them if they need to make changes. The events are saved in a MongoDB database.
+
+For Part 2, we changed the frontend to Angular and kept Express.js for the backend. The frontend and backend are now deployed separately on Render.
 
 ## Tools Used
 
-We used Node.js, Express.js, EJS, and Bootstrap to make the website. MongoDB and Mongoose were used for the database. We used GitHub to keep our project files together and Render to put the website online. Node.js, Express.js and EJS were used to handle the web server, routing, and HTML templates.
+We used Node.js and Express.js for the backend, Angular for the frontend, and Bootstrap for styling. MongoDB and Mongoose were used for the database. We also used GitHub to manage our project files and Render to deploy the website.
 
 ## How to Run
 
-To run the website, download the project from GitHub and open the Fall26Project folder. Run `npm install` to install the packages. You will also need a .env file with the DB_KEY MongoDB connection string. After that, run `npm start` and open http://localhost:3000 in your browser. 
+To run the backend, download the project from GitHub and open the `Fall26Project/backend` folder. Run `npm install` to install the packages. You will also need a `.env` file containing the `DB_KEY` MongoDB connection string. After that, run `npm start`.
 
-Make sure the .env file is not uploaded to GitHub since it contains the database password.
+To run the Angular frontend locally, open the `Fall26Project/frontend` folder, run `npm install`, and then run `npm start`. The frontend can then be opened at `http://localhost:4200`.
 
-###### * Note that running your own database can be optional, however, you still need to install all of the necessary packages using `npm install`. The MongoDB connection string is pre-applied to the deployment on Render. See ([Deployment](#Deployment) below).
+When running the project locally, the frontend API URL needs to point to the backend being used.
+
+The `.env` file should not be uploaded to GitHub because it contains the database password.
 
 ## Deployment
 
-We used Render to get our website running online. We added the MongoDB connection string in the environment variables so the website could connect to the database. The build command is `npm install` and the start command is `npm start`.
+We used Render to deploy the backend and Angular frontend separately.
 
-Website: https://infr3120-campus-events.onrender.com/
+The backend uses `Fall26Project/backend` as the root directory, with `npm install` as the build command and `npm start` as the start command. The MongoDB connection string is stored in Render using the `DB_KEY` environment variable.
+
+The frontend uses `Fall26Project/frontend` as the root directory, with `npm install && npm run build` as the build command. We also updated the Angular event service so it connects to the deployed backend instead of localhost.
+
+Backend: https://infr3120-campus-events.onrender.com/
+
+Frontend: https://infr3120-campus-frontend.onrender.com/
 
 ## Testing
 
-We tested the website by adding an event and checking if it showed up in the event list. We also tested editing and deleting events. The edit function wasn't working at first because it was trying to change the MongoDB `_id` field. We fixed the code and tested it again after deploying the changes. All the event functions worked after that.
+We tested the deployed Angular website to make sure it was communicating with the backend and MongoDB database. We checked that events appeared in the event list and tested adding, editing, and deleting events. All these functions worked after deployment.
+
+During Part 1, we also fixed an error with editing events because the code was trying to change the MongoDB `_id` field.
 
 ## Group Contributions
 
-Joshua worked on the backend, database, and event functions. Devin worked on the homepage and styling. Zohaib worked on deploying the website using Render, testing the event functions, fixing the edit error, and updating the README.
+Joshua worked on the backend, database, and event functions and is working on the login and authentication features for Part 2.
+
+Devin worked on the homepage and styling and converted the frontend to Angular for Part 2.
+
+Zohaib worked on the Render deployment for Part 1 and Part 2, including deploying the updated backend and Angular frontend, updating the frontend API connection, testing the event functions, fixing the Part 1 edit error, and updating the README.

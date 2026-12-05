@@ -25,33 +25,27 @@ export class EventService {
     );
   }
 
-  getEvent(id: string) {
-    return this.http.get<Event>(this.apiUrl + 'events/edit/' + id);
-  }
-
   addEvent(event: Event) {
-    return this.http.post(
-      this.apiUrl + 'events/addevent', event, 
-      {
-        headers: {
-          'Accept': 'application/json'
-        }
-      }
-    );
+    return this.http.post(this.apiUrl + '/events/addevent', {
+      eName: event.eventName,
+      eType: event.eventType,
+      eStartDate: event.eventStart,
+      eEndDate: event.eventEnd,
+      eDescription: event.eventDescription,
+    });
   }
 
   updateEvent(id: string, event: Event) {
-    return this.http.put(
-      this.apiUrl + 'events/edit/' + id, event, 
-      {
-        headers: {
-          'Accept': 'application/json'
-        }
-      }
-    );
+    return this.http.post(this.apiUrl + '/events/edit/' + id, {
+      eName: event.eventName,
+      eType: event.eventType,
+      eStartDate: event.eventStart,
+      eEndDate: event.eventEnd,
+      eDescription: event.eventDescription,
+    });
   }
 
   deleteEvent(id: string) {
-    return this.http.delete(this.apiUrl + '/events/' + id);
+    return this.http.get(this.apiUrl + '/events/delete/' + id);
   }
 }
