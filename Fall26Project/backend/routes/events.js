@@ -104,73 +104,75 @@ router.post("/events/addevent", requireAuth, async(req, res, next) => {
         })
     }
 })
-// Edit
-router.get("/events/edit/:id", async(req, res, next) => {
-    try{
 
-        // req.params requires ":id", which gets obtained from events_list.ejs
-        const eventID = req.params.id                       
+ // Edit
+router.get("/events/edit/:id", requireAuth, async (req, res, next) => {
+    try {
         const eventToEdit = await event.findOne({
-            eventID, 
+            _id: req.params.id,
             eventCreator: req.user._id
-        }) 
+        });
 
-        if(req.accepts('application/json')) {
-            return res.status(200).json(eventToEdit)
-        }  
+        if (!eventToEdit) {
+            return res.status(404).json({
+                message: "Event not found or access denied"
+            });
+        }
+
+        if (req.accepts('application/json')) {
+            return res.status(200).json(eventToEdit);
+        }
 
         res.render("Events/edit", {
             title: "Edit an Event",
             event: eventToEdit
-        })
+        });
 
-    } catch(err) {
-        console.log(err)
-
-        if(req.accepts('application/json')) {
-            return res.status(500).json({
-                message: "Error editing event",
-                error: err
-            })
-        }
-
-        res.render("Events/edit", {
-            title: "Error!",
-            error: err
-        })
-    }
-})
-
-router.post("/events/edit/:id", requireAuth, async(req, res, next) => {
-    try {
-        let eventID = req.params.id;
-
-        let updatedEvent = {
-            "eventName":        req.body.eName          || req.body.eventName,
-            "eventType":        req.body.eType          || req.body.eventType,
-            "eventStart":       req.body.eStartDate     || req.body.eventStart,
-            "eventEnd":         req.body.eEndDate       || req.body.eventEnd,
-            "eventDescription": req.body.eDescription   || req.body.eventDescription
-        };
-        await event.findByIdAndUpdate(
-            {
-                _id: eventID, 
-                eventCreator: req.user._id
-            }, 
-            updatedEvent
-        );
-        
-        if (req.accepts('application/json')) {
-            res.status(200).json({ message: "Event updated successfully" }); // http ok 200
-        } else {
-            res.redirect("/events");
-        }
-
-    } catch(err) {
+    } catch (err) {
         console.log(err);
         next(err);
     }
 });
+
+router.post("/events/edit/:id", requireAuth, async (req, res, next) => {
+    try {
+        const updatedEvent = {
+            eventName: req.body.eName || req.body.eventName,
+            eventType: req.body.eType || req.body.eventType,
+            eventStart: req.body.eStartDate || req.body.eventStart,
+            eventEnd: req.body.eEndDate || req.body.eventEnd,
+            eventDescription: req.body.eDescription || req.body.eventDescription
+        };
+
+        const result = await event.findOneAndUpdate(
+            {
+                _id: req.params.id,
+                eventCreator: req.user._id
+            },
+            updatedEvent,
+            { new: true, runValidators: true }
+        );
+
+        if (!result) {
+            return res.status(404).json({
+                message: "Event not found or access denied"
+            });
+        }
+
+        if (req.accepts('application/json')) {
+            return res.status(200).json({
+                message: "Event updated successfully"
+            });
+        }
+
+        res.redirect("/events");
+
+    } catch (err) {
+        console.log(err);
+        next(err);
+    }
+});
+
 
 // Delete
 router.get("/events/delete/:id", requireAuth, async(req, res, next) => {
