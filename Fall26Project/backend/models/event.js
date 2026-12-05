@@ -1,6 +1,11 @@
 let mongoose = require('mongoose')
 
 let eventsModel = mongoose.Schema({
+    eventCreator: {
+        type:   mongoose.Schema.Types.ObjectId,
+        ref:    "User",
+        required: true
+    },
     eventName:          String,
     eventType:          String,
     eventStart:         String,

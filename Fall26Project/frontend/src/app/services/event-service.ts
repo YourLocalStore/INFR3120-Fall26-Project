@@ -10,17 +10,22 @@ export class EventService {
   private apiUrl = 'https://infr3120-campus-events.onrender.com';
 
   getEvents() {
-    return this.http.get<Event[]>(
-      this.apiUrl + 'events', 
+    return this.http.get<Event[]>(this.apiUrl + '/events', 
       {
+        /* 
+          This accept header expects the HTTP response to be in JSON format.
+          application/json is a media type similar to text/plain that indicates the data format.
+          https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept 
+        */
         headers: {
-          /* 
-            This accept header expects the HTTP response to be in JSON format.
-            application/json is a media type similar to text/plain that indicates the data format.
-            https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept 
-          */
           'Accept': 'application/json'
-        }
+        },
+
+        /*
+          This needs to be sent so that Passport can initialize the session; 
+          the session cookies are on different domains
+        */
+        withCredentials: true
       }
     );
   }
@@ -32,6 +37,8 @@ export class EventService {
       eStartDate: event.eventStart,
       eEndDate: event.eventEnd,
       eDescription: event.eventDescription,
+    }, {
+      withCredentials: true 
     });
   }
 
@@ -42,10 +49,14 @@ export class EventService {
       eStartDate: event.eventStart,
       eEndDate: event.eventEnd,
       eDescription: event.eventDescription,
+    }, {
+      withCredentials: true 
     });
   }
 
   deleteEvent(id: string) {
-    return this.http.get(this.apiUrl + '/events/delete/' + id);
+    return this.http.get(this.apiUrl + '/events/delete/' + id, {
+      withCredentials: true 
+    });
   }
 }
