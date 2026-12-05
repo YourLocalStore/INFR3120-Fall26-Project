@@ -21,7 +21,7 @@ let eventsRouter = require('../routes/events');
 
 let app = express();
 app.use(cors({
-  origin: 'https://infr3120-campus-events.onrender.com', 
+  origin: 'https://infr3120-campus-frontend.onrender.com', 
   credentials: true
 }));
 

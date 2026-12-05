@@ -7,7 +7,7 @@ import { Event } from '../models/event';
 })
 export class EventService {
   private http = inject(HttpClient);
-  private apiUrl = 'https://infr3120-campus-frontend.onrender.com';
+  private apiUrl = 'https://infr3120-campus-events.onrender.com';
 
   getEvents() {
     return this.http.get<Event[]>(this.apiUrl + '/events', 
