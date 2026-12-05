@@ -1,18 +1,18 @@
+
 let createError = require('http-errors');
 let express = require('express');
 let path = require('path');
 
 require('dotenv').config({
   path: path.join(__dirname, '../../.env')
-})
+});
 
 let cookieParser = require('cookie-parser');
 let logger = require('morgan');
 
-let session = require("express-session")
-let passport = require("passport")
-let passportLocal = require("passport-local")
-let flash = require("connect-flash")
+let session = require('express-session');
+let passport = require('passport');
+let flash = require('connect-flash');
 const cors = require('cors');
 
 let indexRouter = require('../routes/index');
@@ -20,39 +20,49 @@ let usersRouter = require('../routes/users');
 let eventsRouter = require('../routes/events');
 
 let app = express();
+
 app.use(cors({
-  origin: 'https://infr3120-campus-frontend.onrender.com', 
+  origin: 'https://infr3120-campus-frontend.onrender.com',
   credentials: true
 }));
 
-const mongoose = require("mongoose")
-let managementDB = require("./db")
-mongoose.connect(managementDB.URI)
+const mongoose = require('mongoose');
+let managementDB = require('./db');
+mongoose.connect(managementDB.URI);
 
 let mongodb = mongoose.connection;
-mongodb.on("error", console.error.bind(console, "Connection Error"));
-mongodb.once("open", () =>{
-  console.log("Connected to MongoDB")
-})
+mongodb.on('error', console.error.bind(console, 'Connection Error'));
+mongodb.once('open', () => {
+  console.log('Connected to MongoDB');
+});
 
-// Creates an express session 
+// Allow secure cookies behind Render's proxy
+app.set('trust proxy', 1);
+
+// Create an Express session
 app.use(session({
-  secret:"SecretKey", // Secret to be used for signing into the express session 
-  saveUninitialized: false, // Should be false, since we need the user to log in first before being stored in the session
-  resave: false // Typically false is used for this parameter. https://expressjs.com/en/resources/middleware/session/ 
-}))
-let userModel = require("../models/user")
+  secret: process.env.SESSION_SECRET,
+  saveUninitialized: false,
+  resave: false,
+  cookie: {
+    secure: true,
+    httpOnly: true,
+    sameSite: 'none'
+  }
+}));
 
-passport.serializeUser(userModel.serializeUser())     // Determines how/what data should be stored during the session where the user has logged in. I.e., let it persist during the session
-passport.deserializeUser(userModel.deserializeUser()) // Determines how to retrieve that data from the session
-passport.use(userModel.createStrategy()) // Authentication method provided by PassportLocalMongoose to authenticate the model
+let userModel = require('../models/user');
 
-app.use(passport.initialize()) // Initialize Passport middleware
-app.use(passport.session())    // Initialize Passport session
+passport.serializeUser(userModel.serializeUser());
+passport.deserializeUser(userModel.deserializeUser());
+passport.use(userModel.createStrategy());
 
-app.use(flash()) // Allow the project to apply middleware to the Flash dependency when needed 
+app.use(passport.initialize());
+app.use(passport.session());
 
-// view engine setup
+app.use(flash());
+
+// View engine setup
 app.set('views', path.join(__dirname, '../views'));
 app.set('view engine', 'ejs');
 
@@ -67,18 +77,16 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/', eventsRouter);
 
-// catch 404 and forward to error handler
+// Catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));
 });
 
-// error handler
+// Error handler
 app.use(function(err, req, res, next) {
-  // set locals, only providing error in development
   res.locals.message = err.message;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
 
-  // render the error page
   res.status(err.status || 500);
   res.render('error');
 });
