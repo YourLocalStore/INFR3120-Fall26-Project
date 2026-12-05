@@ -4,7 +4,12 @@
       <h1 class="fw-bold mb-1">Event List</h1>
       <p class="text-secondary mb-0">View all of the events happening on campus currently.</p>
     </div>
-    <a routerLink="/events/addevent" class="btn btn-primary px-3">New Event</a>
+
+    @if (isAuth){
+      <a routerLink="/events/addevent" class="btn btn-primary px-3">New Event</a>
+    } @else {
+      <a routerLink="/auth/login" class="btn btn-primary px-3">New Event</a>
+    }
   </div>
 
   <!-- Check if we have any event listings from the DB -->
@@ -24,17 +29,20 @@
               <p class="card-text">{{ event.eventDescription }}</p>
             </div>
 
-            <div class="card-footer bg-transparent px-4 py-3">
-              <a class="btn btn-sm btn-outline-primary me-1"
-                 routerLink="/events/edit/{{ event._id }}"> <!-- Need to obtain the uniquely generated '_id' value from the database entry -->
-                 Edit
-              </a>
 
-              <button class="btn btn-sm btn-link text-danger text-decoration-none"
-                      (click)="deleteEvent(event._id!)">
-                      Delete
-              </button>
-            </div>
+            @if (isAuth && event.eventCreator === userId){
+              <div class="card-footer bg-transparent px-4 py-3">
+                <a class="btn btn-sm btn-outline-primary me-1"
+                  routerLink="/events/edit/{{ event._id }}"> <!-- Need to obtain the uniquely generated '_id' value from the database entry -->
+                  Edit
+                </a>
+
+                <button class="btn btn-sm btn-link text-danger text-decoration-none"
+                        (click)="deleteEvent(event._id!)">
+                        Delete
+                </button>
+              </div>
+            }
           </div>
         </div>
       }

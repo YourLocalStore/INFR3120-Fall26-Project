@@ -1,7 +1,8 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EventService } from '../../services/event-service';
 import { Event } from '../../models/event';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   selector: 'app-event-list',
@@ -11,7 +12,11 @@ import { Event } from '../../models/event';
 })
 export class EventList implements OnInit {
   private eventService = inject(EventService);
+  private authService = inject(AuthService);
+  private changeDetector = inject(ChangeDetectorRef);
 
+  isAuth = false;
+  userId = '';
   eventListings = signal<Event[]>([]);
 
   typeColours: any = {
@@ -23,8 +28,27 @@ export class EventList implements OnInit {
   };
 
   ngOnInit() {
+    this.checkUserAuth();
     this.getEvents();
   }
+
+  checkUserAuth() {
+    this.authService.checkPassportAuth().subscribe({
+      next: (response) => {
+        console.log('User is authenticated:', response);
+        this.isAuth = true;
+        this.userId = response.user._id;
+        console.log(response.user._id)
+        this.changeDetector.detectChanges();
+      },
+      error: (error) => {
+        console.error('Error checking user authentication:', error);
+        this.isAuth = false;
+        this.changeDetector.detectChanges();
+      }
+    });
+  }
+  
 
   getEvents() {
     this.eventService.getEvents().subscribe((data) => {

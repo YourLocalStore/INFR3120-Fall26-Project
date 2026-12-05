@@ -1,0 +1,61 @@
+<main class="container">
+  <div class="row">
+    <div class="col-12 col-md-10 col-lg-6 mx-auto">
+      <div class="py-5 mb-4 border-bottom">
+        <h1 class="fw-bold mb-1">Register</h1>
+        <p class="text-secondary mb-0">Create a new account.</p>
+      </div>
+
+      @if (errorMessage) {
+        <div class="alert alert-danger" role="alert">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <form (ngSubmit)="onSubmit(registerForm.value)" #registerForm="ngForm">
+
+        <!-- Username Form Field -->
+        <div class="mb-4">
+          <label for="usernameField" class="form-label small fw-semibold">Username</label>
+          <input type="text"
+                 class="form-control" id="usernameField"
+                 name="username" [(ngModel)]="username" required>
+        </div>
+
+        <!-- Display Name Form Field -->
+        <div class="mb-4">
+          <label for="displayNameField" class="form-label small fw-semibold">Display Name</label>
+          <input type="text"
+                 class="form-control" id="displayNameField"
+                 name="displayName" [(ngModel)]="displayName" required>
+        </div>
+
+        <!-- Email Form Field -->
+        <div class="mb-4">
+          <label for="emailField" class="form-label small fw-semibold">Email</label>
+          <input type="email"
+                 class="form-control" id="emailField"
+                 name="email" [(ngModel)]="email" required>
+        </div>
+
+        <!-- Password Form Field -->
+        <div class="mb-4">
+          <label for="passwordField" class="form-label small fw-semibold">Password</label>
+          <input type="password"
+                 class="form-control" id="passwordField"
+                 name="password" [(ngModel)]="password" required>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary px-4" type="submit" [disabled]="registerForm.invalid">Register</button>
+          <a routerLink="/" class="btn btn-outline-secondary px-4">Cancel</a>
+        </div>
+
+        <p class="text-end text-muted small">
+          Already have an account? <a routerLink="/auth/login">Log in</a>
+        </p>
+
+      </form>
+    </div>
+  </div>
+</main>
