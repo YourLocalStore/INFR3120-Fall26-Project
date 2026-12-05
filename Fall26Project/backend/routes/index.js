@@ -4,7 +4,8 @@ var router = express.Router();
 const passport = require('passport');
 let User = require('../models/user');
 
-router.post("/users/register", async(req, res, next) => {
+
+router.post("/users/register", async (req, res, next) => {
   try {
     let newUser = new User({
       username: req.body.username,
@@ -12,26 +13,20 @@ router.post("/users/register", async(req, res, next) => {
       displayName: req.body.displayName
     });
 
-      User.register(newUser, req.body.password, (err) => {
-        if (err) {
-          return res.status(400).json({
-            message: "Error registering user!",
-            error: err
-          });
-        }
-          return res.status(200).json({
-            message: "User registered successfully!"
-          });
-      });
-    }
+    await User.register(newUser, req.body.password);
 
-    catch(err) {
-      return res.status(500).json({
-        message: "Error registering user!",
-        error: err
-      });
-    }
+    return res.status(200).json({
+      message: "User registered successfully!"
+    });
+
+  } catch (err) {
+    console.error("Registration error:", err);
+    return res.status(400).json({
+      message: "Error registering user!"
+    });
+  }
 });
+
 
 router.post('/users/login', (req, res, next) => {
   passport.authenticate('local', (err, user, info) => {
