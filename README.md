@@ -40,4 +40,4 @@ During testing, we had a few problems with registration, login sessions, and pag
 
 ## Group Contributions
 
-Joshua worked on the backend, database, event functions, and authentication system. Devin worked on the frontend, styling, and converting the website to Angular. Zohaib worked on deploying the backend and frontend on Render, connecting the frontend to the backend, fixing deployment and authentication issues, testing the website, and updating the README.
+Joshua worked on the backend, database, event functions, and authentication system. Devin worked on the frontend, styling, migrating the frontend to Angular, and converting the backend to a JSON API. Zohaib worked on deploying the backend and frontend on Render, connecting the frontend to the backend, fixing deployment and authentication issues, testing the website, and updating the README.
