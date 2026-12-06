@@ -4,23 +4,21 @@
       <img src="/logo.svg" alt="CES logo" width="32" height="32" class="me-2">
       <span class="d-none d-md-inline">Campus Event System</span>
     </a>
-    <ul class="navbar-nav ms-auto align-items-center">
-      <li class="nav-item">
-        <a class="nav-link px-3 " routerLink="/">Home</a>
-      </li>
+    @if (isAuth) {
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item">
+          <a class="nav-link px-3 " routerLink="/">Home</a>
+        </li>
 
-      <li class="nav-item">
-        <a class="nav-link px-3" routerLink="/events">Events</a>
-      </li>
+        <li class="nav-item">
+          <a class="nav-link px-3" routerLink="/events">Events</a>
+        </li>
 
-      <li class="nav-item ms-2">
-        @if (isAuth) {
+        <li class="nav-item ms-2">
           <a class="btn btn-primary btn-sm px-3" routerLink="/events/addevent">Create</a>
-        } @else {
-          <a class="btn btn-outline-primary btn-sm px-3" routerLink="/auth/login">Create</a>
-        }
-      </li>
-    </ul>
+        </li>
+      </ul>
+    }
 
     <ul class="navbar-nav ms-auto align-items-center">
       @if (isAuth) {
