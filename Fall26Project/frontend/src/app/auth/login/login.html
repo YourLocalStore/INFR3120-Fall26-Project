@@ -7,6 +7,12 @@
       </div>
 
       <form (ngSubmit)="onSubmit(loginForm.value)" #loginForm="ngForm">
+        
+        @if (errorMessage) {
+          <div class="alert alert-danger" role="alert">
+            {{ errorMessage }}
+          </div>
+        }
 
         <!-- Username Form Field -->
         <div class="mb-4">

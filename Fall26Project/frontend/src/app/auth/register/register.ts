@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth-service';
@@ -13,6 +13,7 @@ import { User } from '../../models/user';
 export class Register {
   private authService = inject(AuthService);
   private router = inject(Router);
+  private changeDetector = inject(ChangeDetectorRef);
 
   // This needs to be initialized to empty strings, otherwise the form will not work properly
   username = '';
@@ -41,7 +42,8 @@ export class Register {
       },
       error: (error) => {
         console.error('Error registering user:', error);
-        this.errorMessage = 'Registration failed. Please try again.';
+        this.errorMessage = 'Registration failed. The user already exists!';
+        this.changeDetector.detectChanges()
       }
     });
   }

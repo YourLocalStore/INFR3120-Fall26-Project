@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { AuthService } from '../../services/auth-service';
 import { Router, RouterLink } from '@angular/router';
 import { UserLogin } from '../../models/user';
@@ -13,6 +13,7 @@ import { FormsModule } from '@angular/forms';
 export class Login {
   private authService = inject(AuthService);
   private router = inject(Router);
+  private changeDetector = inject(ChangeDetectorRef);
 
   username = '';
   password = '';
@@ -32,6 +33,7 @@ export class Login {
       error: (error) => {
         console.error('Error logging in user:', error);
         this.errorMessage = 'Login failed. Please check your credentials and try again.';
+        this.changeDetector.detectChanges()
       }
     })
   }
